@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Be My Mottu 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Baloo 2', cursive;
+  background: radial-gradient(circle at top, #ffe4f0, #ffd1e6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  border-radius: 35px;
+  padding: 32px 26px;
+  width: 330px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(255, 105, 180, 0.35);
+  animation: popIn 0.6s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Kitty */
+.kitty {
+  position: relative;
+  width: 150px;
+  height: 130px;
+  margin: 0 auto 18px;
+  background: #fff;
+  border-radius: 50%;
+  border: 3px solid #ffb6d5;
+  animation: bounce 2.5s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.ear {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  background: #fff;
+  border: 3px solid #ffb6d5;
+  border-radius: 50%;
+  top: -22px;
+}
+.ear.left { left: 12px; }
+.ear.right { right: 12px; }
+
+.eye {
+  width: 10px;
+  height: 10px;
+  background: #333;
+  border-radius: 50%;
+  position: absolute;
+  top: 48px;
+}
+.eye.left { left: 45px; }
+.eye.right { right: 45px; }
+
+.blush {
+  width: 18px;
+  height: 10px;
+  background: #ffb6d5;
+  border-radius: 50%;
+  position: absolute;
+  top: 62px;
+}
+.blush.left { left: 28px; }
+.blush.right { right: 28px; }
+
+.nose {
+  width: 8px;
+  height: 6px;
+  background: #ff85c1;
+  border-radius: 50%;
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.bow {
+  position: absolute;
+  width: 26px;
+  height: 18px;
+  background: #ff69b4;
+  border-radius: 6px;
+  top: -6px;
+  right: 18px;
+}
+
+h1 {
+  color: #ff69b4;
+  font-size: 22px;
+  margin: 8px 0;
+}
+
+p {
+  color: #ff85c1;
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.buttons {
+  position: relative;
+  height: 80px;
+}
+
+button {
+  border: none;
+  border-radius: 22px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+#yesBtn {
+  background: #ff85c1;
+  color: white;
+}
+#yesBtn:hover {
+  transform: scale(1.1);
+  background: #ff69b4;
+}
+
+#noBtn {
+  background: #ffd1e6;
+  color: #ff69b4;
+  position: absolute;
+  right: 0;
+}
+
+.message {
+  display: none;
+  margin-top: 14px;
+  font-size: 16px;
+  color: #ff69b4;
+}
+
+/* Confetti hearts */
+.heart {
+  position: absolute;
+  font-size: 18px;
+  animation: floatUp 4s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="kitty">
+    <div class="ear left"></div>
+    <div class="ear right"></div>
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+    <div class="blush left"></div>
+    <div class="blush right"></div>
+    <div class="nose"></div>
+    <div class="bow"></div>
+  </div>
+
+  <h1>Juju 💕</h1>
+  <p>Will you be my Mottu? 🥺👉👈</p>
+
+  <div class="buttons">
+    <button id="yesBtn" onclick="yesClicked()">Yes 💖</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😳</button>
+  </div>
+
+  <div class="message" id="message">
+    YAYYY 🥹💗<br>You just made my whole week!!
+  </div>
+</div>
+
+<script>
+function yesClicked() {
+  document.getElementById("message").style.display = "block";
+  for (let i = 0; i < 25; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDelay = Math.random() * 2 + "s";
+    document.body.appendChild(heart);
+  }
+}
+
+function moveNo() {
+  const btn = document.getElementById("noBtn");
+  btn.style.top = Math.random() * 50 + "px";
+  btn.style.left = Math.random() * 180 + "px";
+}
+</script>
+
+</body>
+</html>
